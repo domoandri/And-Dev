@@ -183,6 +183,43 @@
     font-style: italic;
     letter-spacing: -0.01em;
   }
+
+  /* ── living signal diagrams (project motifs) ──────────────────────
+     CSS-only motion on SVG parts. The reduced-motion block above kills
+     every animation here too (duration 0.01ms, iteration 1), and the
+     travelling packet rests at opacity 0 — so reduced-motion users get
+     the static diagram back. */
+  .signal-flow {
+    stroke-dasharray: 7 6;
+    animation: signal-flow 0.9s linear infinite;
+  }
+  .signal-flow-slow {
+    stroke-dasharray: 10 7;
+    animation: signal-flow 2.4s linear infinite;
+  }
+  .signal-pulse {
+    animation: signal-pulse 2.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .signal-blink {
+    animation: signal-blink 1.3s steps(1, end) infinite;
+  }
+  .signal-spin {
+    animation: signal-spin 24s linear infinite;
+    transform-box: view-box;
+  }
+  .signal-grow {
+    animation: signal-grow 3.4s ease-in-out infinite;
+    transform-box: view-box;
+  }
+  .signal-travel {
+    opacity: 0;
+    animation: signal-travel 3.6s linear infinite;
+  }
+  .signal-travel-late {
+    animation-delay: -1.8s;
+  }
 }
 
 @keyframes rise {
@@ -193,6 +230,69 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ── signal motif keyframes ───────────────────────────────────────── */
+@keyframes signal-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+@keyframes signal-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.72;
+  }
+}
+@keyframes signal-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  91% {
+    opacity: 0.12;
+  }
+  92%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes signal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes signal-grow {
+  0%,
+  100% {
+    transform: scaleX(0.35);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+}
+/* a packet travelling the gateway's centre route, left to right */
+@keyframes signal-travel {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(272px);
+    opacity: 0;
   }
 }
 
