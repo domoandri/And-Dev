@@ -44,7 +44,7 @@ export default function Navigation() {
 
           <button
             onClick={() => setTheme(next)}
-            className="ml-1 border border-line px-3 py-1 text-xs text-ink-soft hover:border-line-strong hover:text-ink transition-colors"
+            className="ml-1 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-ink-soft shadow-soft transition hover:-translate-y-px hover:border-line-strong hover:text-ink"
             aria-label={`Switch to ${next} theme`}
             title={`Switch to ${next} theme (currently ${theme})`}
           >
@@ -88,7 +88,7 @@ export default function Navigation() {
                 setTheme(next);
                 setMobileOpen(false);
               }}
-              className="mt-1 w-fit border border-line px-3 py-1 text-xs hover:border-line-strong transition-colors"
+              className="mt-1 w-fit rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs shadow-soft transition hover:-translate-y-px hover:border-line-strong hover:text-ink"
             >
               Switch to {next} theme
             </button>

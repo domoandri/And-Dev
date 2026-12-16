@@ -84,7 +84,7 @@ export default function CommandPalette() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 border border-line bg-surface px-3.5 py-2.5 font-mono text-[11px] text-ink-soft shadow-sm backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2.5 font-mono text-[11px] text-ink-soft shadow-lift transition hover:-translate-y-px hover:border-line-strong hover:text-ink"
         aria-label="Open command palette (Ctrl+K)"
       >
         <Command size={13} />
@@ -97,7 +97,7 @@ export default function CommandPalette() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="absolute left-1/2 top-[15vh] w-[92%] max-w-lg -translate-x-1/2 border border-line-strong bg-surface shadow-xl"
+            className="absolute left-1/2 top-[15vh] w-[92%] max-w-lg -translate-x-1/2 overflow-hidden rounded-panel border border-line-strong bg-surface shadow-lift"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
