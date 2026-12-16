@@ -7,3 +7,5 @@ out/
 
 # incremental build info
 tsconfig.tsbuildinfo
+
+build.log
