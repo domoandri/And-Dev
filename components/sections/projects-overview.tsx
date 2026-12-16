@@ -4,9 +4,9 @@ import ProjectSignal from '@/components/ui/project-signal';
 import { projects } from '@/data/projects';
 
 const statusStyle: Record<string, string> = {
-  Live: 'bg-live/15 text-live',
-  Building: 'bg-build/15 text-build',
-  Paused: 'bg-raised text-ink-mute',
+  Live: 'glass-soft text-neon',
+  Building: 'glass-soft text-build',
+  Paused: 'glass-soft text-ink-mute',
 };
 
 export default function ProjectsOverview() {
@@ -33,9 +33,9 @@ export default function ProjectsOverview() {
             <Reveal key={project.id} delay={(i % 2) * 90} as="article">
               <Link
                 href={`/projects/${project.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-panel border border-line bg-surface shadow-soft transition duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift"
+                className="glass glass-lift group flex h-full flex-col overflow-hidden rounded-panel transition duration-300 hover:-translate-y-1"
               >
-                <div className="relative border-b border-line/70 bg-raised/50 px-4 py-3">
+                <div className="relative border-b border-glass-line px-4 py-3">
                   <ProjectSignal slug={project.slug} className="mx-auto h-36 w-full max-w-[320px]" />
                   <span
                     className={`absolute right-4 top-4 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${statusStyle[project.status]}`}

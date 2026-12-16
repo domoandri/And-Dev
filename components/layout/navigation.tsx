@@ -18,7 +18,7 @@ export default function Navigation() {
   const next = resolved === 'dark' ? 'light' : 'dark';
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-md">
+    <header className="glass sticky top-0 z-50 border-x-0 border-t-0 shadow-none">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link
           href="/"
@@ -44,7 +44,7 @@ export default function Navigation() {
 
           <button
             onClick={() => setTheme(next)}
-            className="ml-1 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-ink-soft shadow-soft transition hover:-translate-y-px hover:border-line-strong hover:text-ink"
+            className="glass-soft ml-1 rounded-full px-3.5 py-1.5 text-xs text-ink-soft transition hover:-translate-y-px hover:text-ink"
             aria-label={`Switch to ${next} theme`}
             title={`Switch to ${next} theme (currently ${theme})`}
           >
@@ -63,7 +63,7 @@ export default function Navigation() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-line bg-canvas px-6 py-4">
+        <div className="glass-soft border-x-0 border-b-0 border-t border-glass-line px-6 py-4 md:hidden">
           <div className="flex flex-col gap-3 text-sm text-ink-soft">
             {navLinks.map((l) => (
               <a
@@ -88,7 +88,7 @@ export default function Navigation() {
                 setTheme(next);
                 setMobileOpen(false);
               }}
-              className="mt-1 w-fit rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs shadow-soft transition hover:-translate-y-px hover:border-line-strong hover:text-ink"
+              className="glass-soft mt-1 w-fit rounded-full px-3.5 py-1.5 text-xs transition hover:-translate-y-px hover:text-ink"
             >
               Switch to {next} theme
             </button>

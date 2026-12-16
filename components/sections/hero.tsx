@@ -27,7 +27,7 @@ export default function Hero() {
 
           <p className="rise rise-3 mt-7 max-w-[30ch] font-display text-2xl leading-snug text-ink md:text-[1.7rem]">
             I vibe-code things that{' '}
-            <span className="display-italic text-accent">actually run.</span>
+            <span className="neon-text-glow display-italic text-neon">actually run.</span>
           </p>
 
           <p className="rise rise-3 mt-5 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft">
@@ -75,13 +75,13 @@ export default function Hero() {
             this is the real one
           </p>
 
-          <div className="rise rise-3 rounded-panel border border-line bg-surface shadow-lift">
+          <div className="glass rise rise-3 rounded-panel shadow-lift">
             <div className="flex items-baseline justify-between border-b border-line px-5 py-3">
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">
                 gateway / routes
               </span>
-              <span className="flex items-center gap-1.5 font-mono text-[11px] text-live">
-                <span className="h-1.5 w-1.5 rounded-full bg-live" />
+              <span className="flex items-center gap-1.5 font-mono text-[11px] text-neon">
+                <span className="neon-glow h-1.5 w-1.5 rounded-full bg-neon" />
                 live
               </span>
             </div>

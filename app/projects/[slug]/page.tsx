@@ -7,7 +7,7 @@ import ProjectSignal from '@/components/ui/project-signal';
 export const dynamicParams = false;
 
 const statusPill: Record<string, string> = {
-  Live: 'bg-live/15 text-live',
+  Live: 'glass-soft text-neon',
   Building: 'bg-build/15 text-build',
   Paused: 'bg-raised text-ink-mute',
 };
@@ -33,8 +33,8 @@ export default async function ProjectDetailPage({
       </Link>
 
       <header className="mt-8">
-        <div className="overflow-hidden rounded-panel border border-line bg-surface shadow-lift">
-          <div className="relative border-b border-line/70 bg-raised/50 px-6 py-6">
+        <div className="glass glass-lift overflow-hidden rounded-panel shadow-lift">
+          <div className="relative border-b border-glass-line px-6 py-6">
             <ProjectSignal slug={project.slug} className="mx-auto h-44 w-full max-w-[440px]" />
             <span
               className={`absolute right-5 top-5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${statusPill[project.status]}`}
@@ -71,7 +71,7 @@ export default async function ProjectDetailPage({
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-control border border-line bg-surface px-4 py-2 text-sm font-medium text-ink shadow-soft transition hover:-translate-y-px hover:border-line-strong"
+                    className="glass-soft rounded-control px-4 py-2 text-sm font-medium text-ink transition hover:-translate-y-px hover:text-accent"
                   >
                     Source
                   </a>
@@ -117,7 +117,7 @@ export default async function ProjectDetailPage({
             <li key={p.id}>
               <Link
                 href={`/projects/${p.slug}`}
-                className="group block rounded-panel border border-line bg-surface px-4 py-4 shadow-soft transition duration-300 hover:-translate-y-px hover:border-line-strong hover:shadow-lift"
+                className="glass glass-lift group block rounded-panel px-4 py-4 transition duration-300 hover:-translate-y-px"
               >
                 <span className="block text-[15px] text-ink transition-colors group-hover:text-accent">
                   {p.title}

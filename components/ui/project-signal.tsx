@@ -25,12 +25,12 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
           <path d="M24 90 H150" />
           <path d="M196 90 H296" />
         </g>
-        <path d="M24 90 H296" stroke="var(--accent)" strokeWidth="1.5" fill="none" opacity="0.55" className="signal-flow" />
+        <path d="M24 90 H296" stroke="var(--neon)" strokeWidth="1.5" fill="none" opacity="0.55" className="signal-flow" />
         {/* travelling packets */}
-        <circle cx="24" cy="90" r="4" fill="var(--accent)" className="signal-travel" />
-        <circle cx="24" cy="90" r="4" fill="var(--accent)" className="signal-travel signal-travel-late" />
+        <circle cx="24" cy="90" r="4" fill="var(--neon)" className="signal-travel" />
+        <circle cx="24" cy="90" r="4" fill="var(--neon)" className="signal-travel signal-travel-late" />
         <rect x="150" y="58" width="46" height="64" rx="6" fill="none" stroke="var(--ink)" strokeWidth="1.5" />
-        <circle cx="173" cy="90" r="5" fill="var(--accent)" className="signal-pulse" />
+        <circle cx="173" cy="90" r="5" fill="var(--neon)" className="signal-pulse" />
         <g fill="var(--ink-soft)">
           <circle cx="24" cy="34" r="4" /><circle cx="24" cy="146" r="4" />
           <circle cx="296" cy="34" r="4" /><circle cx="296" cy="146" r="4" />
@@ -45,10 +45,10 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
     return (
       <svg viewBox="0 0 320 180" className={className ?? common} role="img" aria-label="A workday, clocked in and out">
         <path d="M40 140 A120 120 0 0 1 200 52" fill="none" stroke="var(--line-strong)" strokeWidth="1.5" />
-        <path d="M40 140 A120 120 0 0 1 280 140" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" className="signal-flow-slow" />
+        <path d="M40 140 A120 120 0 0 1 280 140" fill="none" stroke="var(--neon)" strokeWidth="2.5" strokeLinecap="round" className="signal-flow-slow" />
         <g className="signal-spin">
           <line x1="160" y1="140" x2="160" y2="34" stroke="var(--line-strong)" strokeWidth="1.5" />
-          <circle cx="160" cy="34" r="3.5" fill="var(--accent)" />
+          <circle cx="160" cy="34" r="3.5" fill="var(--neon)" />
           <line x1="160" y1="140" x2="228" y2="99" stroke="var(--line-strong)" strokeWidth="1.5" />
         </g>
         <circle cx="160" cy="140" r="5" fill="var(--ink)" />
@@ -78,9 +78,9 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
           <line x1="222" y1="52" x2="276" y2="52" />
         </g>
         {/* caret blinking in the middle pane */}
-        <rect x="171" y="60" width="3" height="11" fill="var(--accent)" className="signal-blink" />
+        <rect x="171" y="60" width="3" height="11" fill="var(--neon)" className="signal-blink" />
         {/* progress line breathes */}
-        <line x1="42" y1="116" x2="98" y2="116" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" className="signal-grow signal-grow-116" />
+        <line x1="42" y1="116" x2="98" y2="116" stroke="var(--neon)" strokeWidth="3" strokeLinecap="round" className="signal-grow signal-grow-116" />
       </svg>
     );
   }
@@ -94,7 +94,7 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
       </g>
       <circle cx="72" cy="51" r="4" fill="var(--ink-mute)" />
       <circle cx="88" cy="51" r="4" fill="var(--ink-mute)" />
-      <circle cx="104" cy="51" r="4" fill="var(--accent)" className="signal-blink" />
+      <circle cx="104" cy="51" r="4" fill="var(--neon)" className="signal-blink" />
       <g stroke="var(--ink-mute)" strokeWidth="2" strokeLinecap="round">
         <line x1="70" y1="88" x2="214" y2="88" className="signal-flow-slow" />
         <line x1="70" y1="102" x2="188" y2="102" />
@@ -103,8 +103,8 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
         <rect x="70" y="118" width="52" height="18" rx="9" fill="none" stroke="var(--line-strong)" />
         <text x="82" y="131">#read</text>
         <g className="signal-pulse">
-          <rect x="130" y="118" width="58" height="18" rx="9" fill="none" stroke="var(--accent)" />
-          <text x="142" y="131" fill="var(--accent)">#later</text>
+          <rect x="130" y="118" width="58" height="18" rx="9" fill="none" stroke="var(--neon)" />
+          <text x="142" y="131" fill="var(--neon)">#later</text>
         </g>
       </g>
     </svg>

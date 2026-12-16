@@ -2,9 +2,9 @@ import Reveal from '@/components/ui/reveal';
 import { currentFocus } from '@/data/current-focus';
 
 const stageStyle: Record<string, string> = {
-  Active: 'bg-live/15 text-live',
-  Exploring: 'bg-build/15 text-build',
-  Paused: 'bg-raised text-ink-mute',
+  Active: 'glass-soft text-neon',
+  Exploring: 'glass-soft text-build',
+  Paused: 'glass-soft text-ink-mute',
 };
 
 export default function CurrentFocus() {
@@ -24,7 +24,7 @@ export default function CurrentFocus() {
               <ol className="grid gap-4">
                 {currentFocus.map((item, i) => (
                   <Reveal key={item.title} delay={i * 70} as="li">
-                    <div className="rounded-panel border border-line bg-surface px-5 py-4 shadow-soft transition duration-300 hover:-translate-y-px hover:shadow-lift md:px-6">
+                    <div className="glass glass-lift rounded-panel px-5 py-4 transition duration-300 hover:-translate-y-px md:px-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-[15px] font-medium text-ink">{item.title}</h3>
                         <span
