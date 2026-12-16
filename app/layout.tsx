@@ -29,6 +29,10 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // color-scheme: Dark Reader leaves pages that declare both schemes alone
+  other: {
+    'color-scheme': 'light dark',
+  },
   title: 'Agentfolio — Andri A.W (Domoiki)',
   description:
     'Small, working tools: a Telegram ⇄ AI gateway, an attendance system, a focused workspace. Built and still in daily use.',
@@ -48,6 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* darkreader-lock: this site owns its theme; keep browser extensions
+            from rewriting SVG strokes inline before React hydrates */}
+        <meta name="darkreader-lock" />
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body className={`${inter.variable} ${jetbrains.variable} ${instrumentSerif.variable}`}>

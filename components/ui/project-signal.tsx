@@ -46,7 +46,7 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
       <svg viewBox="0 0 320 180" className={className ?? common} role="img" aria-label="A workday, clocked in and out">
         <path d="M40 140 A120 120 0 0 1 200 52" fill="none" stroke="var(--line-strong)" strokeWidth="1.5" />
         <path d="M40 140 A120 120 0 0 1 280 140" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" className="signal-flow-slow" />
-        <g className="signal-spin" style={{ transformOrigin: '160px 140px' }}>
+        <g className="signal-spin">
           <line x1="160" y1="140" x2="160" y2="34" stroke="var(--line-strong)" strokeWidth="1.5" />
           <circle cx="160" cy="34" r="3.5" fill="var(--accent)" />
           <line x1="160" y1="140" x2="228" y2="99" stroke="var(--line-strong)" strokeWidth="1.5" />
@@ -72,7 +72,7 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
         <g stroke="var(--ink-mute)" strokeWidth="2" strokeLinecap="round">
           <line x1="42" y1="52" x2="86" y2="52" />
           <line x1="42" y1="66" x2="98" y2="66" />
-          <line x1="42" y1="80" x2="76" y2="80" className="signal-grow" style={{ transformOrigin: '42px 80px' }} />
+          <line x1="42" y1="80" x2="76" y2="80" className="signal-grow signal-grow-80" />
           <line x1="132" y1="52" x2="188" y2="52" />
           <line x1="132" y1="66" x2="168" y2="66" />
           <line x1="222" y1="52" x2="276" y2="52" />
@@ -80,7 +80,7 @@ export default function ProjectSignal({ slug, className }: ProjectSignalProps) {
         {/* caret blinking in the middle pane */}
         <rect x="171" y="60" width="3" height="11" fill="var(--accent)" className="signal-blink" />
         {/* progress line breathes */}
-        <line x1="42" y1="116" x2="98" y2="116" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" className="signal-grow" style={{ transformOrigin: '42px 116px' }} />
+        <line x1="42" y1="116" x2="98" y2="116" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" className="signal-grow signal-grow-116" />
       </svg>
     );
   }
