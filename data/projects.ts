@@ -3,14 +3,13 @@ export interface Project {
   slug: string;
   title: string;
   tagline: string;
-  description: string;
-  purpose: string;
-  solution: string;
-  features: string[];
-  status: 'Live' | 'In Progress' | 'Archived';
+  /** what it actually does, in plain terms */
+  summary: string;
+  /** one concrete fact: users, volume, latency, or what broke and got fixed */
+  note?: string;
+  status: 'Live' | 'Building' | 'Paused';
   category: string;
   stack: string[];
-  coverImage?: string;
   demoUrl?: string;
   repoUrl?: string;
   featured: boolean;
@@ -21,20 +20,13 @@ export const projects: Project[] = [
     id: 'p1',
     slug: 'telegram-ai-gateway',
     title: 'Telegram ⇄ AI Gateway',
-    tagline: 'Bridge Telegram chats with AI models via a unified gateway',
-    description: 'A gateway service that connects Telegram conversations to AI models, enabling automated responses, content generation, and intelligent message routing.',
-    purpose: 'Make AI accessible through a messaging interface people already use daily.',
-    solution: 'Built a lightweight gateway that handles Telegram webhook events, routes messages to configured AI endpoints, and streams responses back with low latency.',
-    features: [
-      'Real-time message routing',
-      'Multi-model support',
-      'Web-based configuration',
-      'Conversation history tracking',
-    ],
-    status: 'In Progress',
+    tagline: 'One endpoint that routes Telegram messages to whichever model you point it at.',
+    summary:
+      'Handles webhook delivery from Telegram, picks the model from a per-chat config, streams the reply back into the same thread, and keeps the history so context survives a restart.',
+    note: 'Rewrote the webhook handler after Telegram retries piled up duplicate replies under load.',
+    status: 'Building',
     category: 'AI / Automation',
     stack: ['TypeScript', 'Node.js', 'Telegram Bot API', 'OpenAI', 'Next.js'],
-    demoUrl: 'https://example.com',
     repoUrl: 'https://github.com/domoiki/telegram-ai-gateway',
     featured: true,
   },
@@ -42,15 +34,10 @@ export const projects: Project[] = [
     id: 'p2',
     slug: 'synx-absensi',
     title: 'Synx Absensi',
-    tagline: 'Modern attendance and workforce tracking',
-    description: 'A workforce attendance management system designed for practical daily use in small-to-medium organizations.',
-    purpose: 'Simplify attendance tracking without complicated enterprise overhead.',
-    solution: 'Clean interface for check-in/check-out, reporting, and admin oversight with minimal friction.',
-    features: [
-      'Check-in / check-out flow',
-      'Daily reports',
-      'Admin dashboard',
-    ],
+    tagline: 'Check-in and check-out for a small team, without the enterprise suite.',
+    summary:
+      'Staff clock in from a phone; admins see the day at a glance and export a monthly sheet. Built because the alternative was a spreadsheet that nobody trusted.',
+    note: 'Running daily with a real team. The monthly export replaces about an hour of manual reconciliation.',
     status: 'Live',
     category: 'Business Tools',
     stack: ['TypeScript', 'Next.js', 'Tailwind CSS', 'PostgreSQL'],
@@ -62,15 +49,9 @@ export const projects: Project[] = [
     id: 'p3',
     slug: 'synx-joyo',
     title: 'Synx Joyo',
-    tagline: 'Collaborative workspace for focused work',
-    description: 'A focused workspace tool that helps individuals and small teams organize work, track progress, and maintain momentum.',
-    purpose: 'Provide a calm, focused environment for getting work done without the noise of enterprise suites.',
-    solution: 'Minimal interface with structured sections for tasks, notes, and quick actions.',
-    features: [
-      'Task organization',
-      'Quick notes',
-      'Progress tracking',
-    ],
+    tagline: 'A workspace with tasks, notes and nothing else competing for attention.',
+    summary:
+      'Three panes, keyboard-first, state kept locally so it opens instantly. No onboarding flow, no notifications, no streak to maintain.',
     status: 'Live',
     category: 'Productivity',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase'],
@@ -82,19 +63,12 @@ export const projects: Project[] = [
     id: 'p4',
     slug: 'savelink',
     title: 'SaveLink',
-    tagline: 'Bookmark and organize links that matter',
-    description: 'A lightweight link-saving tool for collecting, tagging, and revisiting web references quickly.',
-    purpose: 'Keep useful links organized without relying on browser bookmarks or external services.',
-    solution: 'Simple storage with tags and quick search.',
-    features: [
-      'Bookmark links',
-      'Tag organization',
-      'Quick search',
-      'No external account needed',
-    ],
-    status: 'In Progress',
+    tagline: 'Save a link, tag it, find it again. That is the whole product.',
+    summary:
+      'Stores links in the browser with tags and full-text search across titles and notes. No account, no sync, no server holding your reading list.',
+    status: 'Building',
     category: 'Utility',
-    stack: ['TypeScript', 'Next.js', 'Tailwind CSS', 'LocalStorage'],
+    stack: ['TypeScript', 'Next.js', 'Tailwind CSS', 'IndexedDB'],
     repoUrl: 'https://github.com/domoiki/savelink',
     featured: false,
   },

@@ -1,51 +1,63 @@
 import Link from 'next/link';
-import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { projects } from '@/data/projects';
+
+const statusStyle: Record<string, string> = {
+  Live: 'text-live border-live/40',
+  Building: 'text-build border-build/40',
+  Paused: 'text-ink-mute border-line-strong',
+};
 
 export default function ProjectsOverview() {
   return (
-    <section id="projects" className="max-w-6xl mx-auto px-6 py-14">
-      <div className="mb-10 flex items-end justify-between gap-4">
-        <div>
-          <h2 className="font-display text-3xl md:text-4xl text-[#F5F7FA] mb-2">Projects</h2>
-          <p className="text-[#A7B1C2] text-sm">Selected work — actual applications, not mockups.</p>
+    <section id="work" className="border-b border-line">
+      <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="font-display text-3xl text-ink md:text-4xl">Work</h2>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">
+            {projects.length} projects · {projects.filter((p) => p.status === 'Live').length} live
+          </p>
         </div>
-        <Link href="#projects" className="hidden md:inline-flex text-sm text-[#3B82F6] hover:text-[#60A5FA] font-medium">View all →</Link>
-      </div>
-      <div className="grid md:grid-cols-2 gap-4">
-        {projects.map((project) => (
-          <div
-            key={project.id}
-            className="group rounded-3xl border border-white/[0.08] bg-[#0F131A]/50 backdrop-blur-md p-5 hover:border-white/[0.14] hover:-translate-y-0.5 transition-all duration-300"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#3B82F6]/10 text-[#60A5FA] border border-[#3B82F6]/15">{project.category}</span>
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${project.status === 'Live' ? 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20' : 'bg-amber-400/10 text-amber-300 border-amber-400/20'}`}>{project.status}</span>
-            </div>
-            <h3 className="font-display text-xl text-[#F5F7FA] mb-1">{project.title}</h3>
-            <p className="text-[#A7B1C2] text-sm leading-relaxed mb-4">{project.description}</p>
-            <div className="flex flex-wrap gap-1.5 mb-5">
-              {project.stack.map((s) => (
-                <span key={s} className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.04] text-[#6B7888] border border-white/[0.06]">{s}</span>
-              ))}
-            </div>
-            <div className="flex gap-3">
-              {project.demoUrl && (
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-[#F5F7FA] bg-[#3B82F6] hover:bg-[#2563EB] px-3 py-1.5 rounded-lg transition-colors">
-                  Demo <ExternalLink size={10} />
-                </a>
-              )}
-              {project.repoUrl && (
-                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-[#A7B1C2] border border-white/[0.10] hover:text-[#F5F7FA] hover:border-white/[0.20] px-3 py-1.5 rounded-lg transition-colors">
-                  Source
-                </a>
-              )}
-              <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-1 text-xs text-[#3B82F6] hover:text-[#60A5FA] px-3 py-1.5 transition-colors ml-auto">
-                Details <ArrowUpRight size={10} />
+
+        <ol className="mt-10 border-t border-line">
+          {projects.map((project, i) => (
+            <li key={project.id} className="border-b border-line">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="group grid gap-4 py-6 transition-colors hover:bg-raised/40 md:grid-cols-12 md:items-start md:gap-6 md:px-2"
+              >
+                <div className="flex items-baseline gap-3 md:col-span-7">
+                  <span className="font-mono text-[11px] tabular-nums text-ink-mute">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl text-ink group-hover:text-accent transition-colors md:text-2xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1.5 max-w-[52ch] text-sm leading-relaxed text-ink-soft">
+                      {project.tagline}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="md:col-span-5 md:text-right">
+                  <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${statusStyle[project.status]}`}
+                    >
+                      {project.status}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-mute">
+                      {project.category}
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-[11px] text-ink-mute">
+                    {project.stack.slice(0, 3).join(' / ')}
+                  </p>
+                </div>
               </Link>
-            </div>
-          </div>
-        ))}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

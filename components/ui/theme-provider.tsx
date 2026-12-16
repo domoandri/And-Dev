@@ -1,7 +1,7 @@
 'use client';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'dark' | 'light' | 'system';
+export type Theme = 'dark' | 'light' | 'system';
 
 interface ThemeContextType {
   theme: Theme;
@@ -11,55 +11,63 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+/** applied on the <html> before paint, so there is never a flash of the wrong theme */
+export function applyTheme(theme: Theme): 'dark' | 'light' {
+  const resolved: 'dark' | 'light' =
+    theme === 'system'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      : theme;
+
+  const root = document.documentElement;
+  root.classList.remove('dark', 'light');
+  root.classList.add(resolved);
+  root.dataset.theme = resolved;
+  return resolved;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('system');
+  const [theme, setThemeState] = useState<Theme>('dark');
   const [resolved, setResolved] = useState<'dark' | 'light'>('dark');
   const [mounted, setMounted] = useState(false);
 
+  // read whatever the boot script already decided
   useEffect(() => {
-    const saved = localStorage.getItem('agentfolio-theme') as Theme | null;
-    if (saved) setThemeState(saved);
+    const root = document.documentElement;
+    const saved = (localStorage.getItem('agentfolio-theme') as Theme | null) ?? 'dark';
+    const active = (root.dataset.theme as 'dark' | 'light') ?? (saved === 'light' ? 'light' : 'dark');
+    setThemeState(saved);
+    setResolved(active);
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
-    const root = document.documentElement;
-    const resolveTheme = () => {
-      if (theme === 'system') {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      return theme === 'dark' ? 'dark' : 'light';
-    };
-    const current = resolveTheme();
-    setResolved(current);
+    const next = applyTheme(theme);
+    setResolved(next);
     localStorage.setItem('agentfolio-theme', theme);
-    root.classList.remove('dark', 'light');
-    root.classList.add(current);
   }, [theme, mounted]);
 
+  // follow the OS only while the setting is "system"
   useEffect(() => {
+    if (!mounted) return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handle = () => {
+    const onChange = () => {
       if (theme === 'system') {
-        const r = mq.matches ? 'dark' : 'light';
-        setResolved(r);
-        document.documentElement.classList.remove('dark', 'light');
-        document.documentElement.classList.add(r);
+        setResolved(applyTheme('system'));
       }
     };
-    mq.addEventListener('change', handle);
-    return () => mq.removeEventListener('change', handle);
-  }, [theme]);
-
-  const setTheme = (t: Theme) => setThemeState(t);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [theme, mounted]);
 
   if (!mounted) {
-    return <div className="min-h-screen bg-[#080A0F] text-[#F5F7FA]" />;
+    return <div className="min-h-screen bg-canvas text-ink" />;
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, resolved, setTheme }}>
+    <ThemeContext.Provider value={{ theme, resolved, setTheme: setThemeState }}>
       {children}
     </ThemeContext.Provider>
   );

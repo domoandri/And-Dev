@@ -1,41 +1,148 @@
 @import "tailwindcss";
 
+/* ── type ─────────────────────────────────────────────────────────── */
 @theme {
-  --color-void: #050608;
-  --color-void-deep: #030507;
-  --color-surface: #090B10;
-  --color-card: #0F131A;
-  --color-card-hover: #111620;
-  --color-border-subtle: rgba(255,255,255,0.06);
-  --color-border-medium: rgba(255,255,255,0.10);
-  --color-text-primary: #F5F7FA;
-  --color-text-secondary: #A7B1C2;
-  --color-text-muted: #6B7888;
-  --color-blue-primary: #3B82F6;
-  --color-blue-bright: #60A5FA;
-  --color-cyan: #22D3EE;
-  --color-violet: #8B5CF6;
-  --color-indigo: #6366F1;
-  --color-teal: #14B8A6;
-  --color-magenta: #E879F9;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+}
+
+/* semantic colours: utilities resolve to these and follow the theme class */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-live: var(--live);
+  --color-build: var(--build);
+}
+
+/* ── light (default) ──────────────────────────────────────────────── */
+:root {
+  --canvas: #f7f7f4;
+  --surface: #ffffff;
+  --raised: #ededE8;
+  --ink: #101010;
+  --ink-soft: #4a4a46;
+  --ink-mute: #75756f;
+  --line: #e4e4de;
+  --line-strong: #c4c4bc;
+  --accent: #8a6106;
+  --accent-ink: #ffffff;
+  --live: #1f7a46;
+  --build: #8a5a00;
+  color-scheme: light;
+}
+
+/* ── dark ─────────────────────────────────────────────────────────── */
+.dark,
+[data-theme="dark"] {
+  --canvas: #0c0c0d;
+  --surface: #141416;
+  --raised: #1c1c1f;
+  --ink: #f2f0ec;
+  --ink-soft: #b7b4ae;
+  --ink-mute: #7c7973;
+  --line: #262629;
+  --line-strong: #3c3c40;
+  --accent: #f2c14e;
+  --accent-ink: #121212;
+  --live: #5fd38d;
+  --build: #f2a93b;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
   body {
-    background-color: #050608;
-    color: #F5F7FA;
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv05" 1, "ss01" 1;
   }
+
   ::selection {
-    background: rgba(59,130,246,0.25);
-    color: inherit;
+    background: color-mix(in oklab, var(--accent) 32%, transparent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* one orchestrated entrance for the hero; nothing else animates on load */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise-1 { animation-delay: 0.02s; }
+  .rise-2 { animation-delay: 0.10s; }
+  .rise-3 { animation-delay: 0.18s; }
+  .rise-4 { animation-delay: 0.26s; }
+
+  .measure {
+    max-width: 62ch;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* a request travelling through the gateway diagram in the hero */
+@keyframes travel {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
   }
 }

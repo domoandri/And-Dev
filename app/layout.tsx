@@ -5,49 +5,60 @@ import { ThemeProvider } from '@/components/ui/theme-provider';
 import Navigation from '@/components/layout/navigation';
 import Footer from '@/components/layout/footer';
 import CommandPalette from '@/components/ui/command-palette';
-import AnimatedBackground from '@/components/ui/particle-background';
-import WireframeGeometry from '@/components/ui/wireframe-geometry';
+import { SITE_URL } from '@/data/site';
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-inter',
   display: 'swap',
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-display',
+  variable: '--font-instrument',
   weight: '400',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Agentfolio — Andri A.W (Domoiki)',
-  description: 'Premium developer portfolio. I vibe-code things that actually run. AI-assisted development, practical applications, automation.',
+  description:
+    'Small, working tools: a Telegram ⇄ AI gateway, an attendance system, a focused workspace. Built and still in daily use.',
   keywords: ['Andri A.W', 'Domoiki', 'portfolio', 'developer', 'AI', 'Next.js', 'React'],
   openGraph: {
     title: 'Agentfolio — Andri A.W',
-    description: 'Premium developer portfolio. I vibe-code things that actually run.',
+    description: 'Small, working tools — built and still in daily use.',
     type: 'website',
     url: 'https://agentfolio.local',
   },
 };
 
+/** runs before first paint: sets the theme class so there is no flash */
+const themeBoot = `(function(){try{var s=localStorage.getItem('agentfolio-theme')||'dark';var d=s==='system'?matchMedia('(prefers-color-scheme: dark)').matches:s==='dark';var r=document.documentElement;r.classList.add(d?'dark':'light');r.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+      </head>
       <body className={`${inter.variable} ${jetbrains.variable} ${instrumentSerif.variable}`}>
         <ThemeProvider>
-          <AnimatedBackground />
-          <WireframeGeometry />
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:bg-accent focus:text-accent-ink focus:text-sm"
+          >
+            Skip to content
+          </a>
           <Navigation />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
           <CommandPalette />
         </ThemeProvider>

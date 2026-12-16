@@ -1,104 +1,81 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, Command, ArrowRight, Github, Sparkles, Code2, Mail, Home, User, Wrench, Phone } from 'lucide-react';
+import { Search, X, Command, ArrowRight } from 'lucide-react';
+import { projects } from '@/data/projects';
 
 interface CommandItem {
   id: string;
   label: string;
-  description: string;
-  icon: React.ReactNode;
-  action: () => void;
+  hint: string;
+  keywords: string;
+  run: () => void;
 }
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const commands: CommandItem[] = [
-    {
-      id: 'home',
-      label: 'Go to Home',
-      description: 'Navigate to top of portfolio',
-      icon: <Home size={16} />,
-      action: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setOpen(false); },
-    },
-    {
-      id: 'about',
-      label: 'Go to About',
-      description: 'Navigate to the about section',
-      icon: <User size={16} />,
-      action: () => { document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); setOpen(false); },
-    },
-    {
-      id: 'projects',
-      label: 'Open Projects',
-      description: 'Navigate to project explorer',
-      icon: <Wrench size={16} />,
-      action: () => { document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); setOpen(false); },
-    },
-    {
-      id: 'skills',
-      label: 'Go to Skills',
-      description: 'Navigate to skills section',
-      icon: <Code2 size={16} />,
-      action: () => { document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }); setOpen(false); },
-    },
-    {
-      id: 'contact',
-      label: 'Go to Contact',
-      description: 'Navigate to contact section',
-      icon: <Phone size={16} />,
-      action: () => { document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); setOpen(false); },
-    },
-    {
-      id: 'github',
-      label: 'Open GitHub',
-      description: 'Open domoiki profile on GitHub',
-      icon: <Github size={16} />,
-      action: () => { window.open('https://github.com/domoiki', '_blank'); setOpen(false); },
-    },
+    { id: 'top', label: 'Back to top', hint: 'scroll', keywords: 'home top', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+    { id: 'about', label: 'About', hint: 'section', keywords: 'about bio', run: () => document.getElementById('about')?.scrollIntoView() },
+    { id: 'work', label: 'Work', hint: 'section', keywords: 'work projects', run: () => document.getElementById('work')?.scrollIntoView() },
+    { id: 'stack', label: 'Stack', hint: 'section', keywords: 'stack skills tools', run: () => document.getElementById('stack')?.scrollIntoView() },
+    { id: 'now', label: 'Now', hint: 'section', keywords: 'now focus current', run: () => document.querySelector('section:nth-of-type(5)')?.scrollIntoView() },
+    { id: 'contact', label: 'Contact', hint: 'section', keywords: 'contact email mail', run: () => document.getElementById('contact')?.scrollIntoView() },
+    ...projects.map((p) => ({
+      id: p.slug,
+      label: p.title,
+      hint: p.status,
+      keywords: `${p.slug} ${p.category} ${p.stack.join(' ')}`,
+      run: () => { window.location.href = `/projects/${p.slug}`; },
+    })),
   ];
 
-  const filtered = commands.filter((c) =>
-    c.label.toLowerCase().includes(query.toLowerCase()) || c.description.toLowerCase().includes(query.toLowerCase())
-  );
+  const filtered = commands.filter((c) => {
+    if (!query.trim()) return true;
+    const q = query.toLowerCase();
+    return c.label.toLowerCase().includes(q) || c.keywords.includes(q);
+  });
 
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setOpen(true);
+        setOpen((v) => !v);
       }
       if (e.key === 'Escape') setOpen(false);
     };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   useEffect(() => {
-    if (open && inputRef.current) {
-      setTimeout(() => inputRef.current?.focus(), 50);
+    if (open) {
+      setQuery('');
+      setSelected(0);
+      setTimeout(() => inputRef.current?.focus(), 20);
     }
   }, [open]);
 
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
   useEffect(() => {
-    setSelectedIndex(0);
+    setSelected(0);
   }, [query]);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const onInputKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSelectedIndex((i) => Math.min(i + 1, filtered.length - 1));
+      setSelected((i) => (filtered.length ? (i + 1) % filtered.length : 0));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setSelectedIndex((i) => Math.max(i - 1, 0));
+      setSelected((i) => (filtered.length ? (i - 1 + filtered.length) % filtered.length : 0));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (filtered[selectedIndex]) {
-        filtered[selectedIndex].action();
+      const item = filtered[selected];
+      if (item) {
+        item.run();
+        setOpen(false);
       }
     }
   };
@@ -107,57 +84,76 @@ export default function CommandPalette() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#121A2A]/90 border border-white/[0.10] text-sm text-[#A7B1C2] shadow-2xl backdrop-blur-xl hover:text-[#F5F7FA] hover:border-white/[0.20] transition-all"
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 border border-line bg-surface px-3.5 py-2.5 font-mono text-[11px] text-ink-soft shadow-sm backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
         aria-label="Open command palette (Ctrl+K)"
       >
-        <Command size={14} /> <span className="hidden sm:inline">Command</span>
+        <Command size={13} />
+        <span className="hidden sm:inline">Ctrl K</span>
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[60] bg-[#080A0F]/70 backdrop-blur-md" onClick={() => setOpen(false)}>
+        <div
+          className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm"
+          onClick={() => setOpen(false)}
+        >
           <div
-            className="absolute top-[20vh] left-1/2 -translate-x-1/2 w-[92%] max-w-xl rounded-2xl bg-[#0D111B]/95 border border-white/[0.10] shadow-2xl overflow-hidden backdrop-blur-2xl"
+            className="absolute left-1/2 top-[15vh] w-[92%] max-w-lg -translate-x-1/2 border border-line-strong bg-surface shadow-xl"
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
           >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.06]">
-              <Search size={16} className="text-[#6B7888]" />
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+              <Search size={15} className="shrink-0 text-ink-mute" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Search commands..."
-                className="flex-1 bg-transparent text-sm text-[#F5F7FA] placeholder:text-[#6B7888] outline-none"
+                onKeyDown={onInputKey}
+                placeholder="Jump to a section or project…"
+                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-mute outline-none"
+                aria-label="Search commands"
               />
-              <button onClick={() => setOpen(false)} className="text-[#6B7888] hover:text-[#F5F7FA]" aria-label="Close"><X size={16} /></button>
+              <button
+                onClick={() => setOpen(false)}
+                aria-label="Close"
+                className="text-ink-mute hover:text-ink transition-colors"
+              >
+                <X size={15} />
+              </button>
             </div>
-            <div className="max-h-[50vh] overflow-y-auto">
-              {filtered.length === 0 ? (
-                <div className="px-4 py-6 text-sm text-[#6B7888] text-center">No commands found.</div>
-              ) : (
-                filtered.map((cmd, idx) => (
+
+            <ul className="max-h-[46vh] overflow-y-auto py-1">
+              {filtered.length === 0 && (
+                <li className="px-4 py-8 text-center text-sm text-ink-mute">
+                  Nothing matches “{query}”.
+                </li>
+              )}
+              {filtered.map((cmd, idx) => (
+                <li key={cmd.id}>
                   <button
-                    key={cmd.id}
-                    onClick={() => cmd.action()}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`w-full text-left px-4 py-2.5 flex items-center gap-3 text-sm transition-colors ${
-                      idx === selectedIndex ? 'bg-[#3B82F6]/10 text-[#F5F7FA]' : 'text-[#A7B1C2] hover:bg-white/[0.03] hover:text-[#F5F7FA]'
+                    onClick={() => {
+                      cmd.run();
+                      setOpen(false);
+                    }}
+                    onMouseMove={() => setSelected(idx)}
+                    className={`flex w-full items-baseline justify-between gap-3 px-4 py-2.5 text-left text-sm transition-colors ${
+                      idx === selected ? 'bg-raised text-ink' : 'text-ink-soft hover:bg-raised/60'
                     }`}
                   >
-                    <span className="text-[#6B7888]">{cmd.icon}</span>
-                    <div className="flex-1 min-w-0">
-                      <div className="font-medium truncate">{cmd.label}</div>
-                      <div className="text-xs text-[#6B7888] truncate">{cmd.description}</div>
-                    </div>
-                    <ArrowRight size={12} className="text-[#6B7888] opacity-40" />
+                    <span className="truncate">{cmd.label}</span>
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-ink-mute">
+                      {cmd.hint}
+                    </span>
                   </button>
-                ))
-              )}
-            </div>
-            <div className="px-4 py-2 border-t border-white/[0.06] text-[10px] text-[#6B7888] flex gap-4">
-              <span>↑ ↓ Navigate</span>
-              <span>↵ Execute</span>
-              <span>Esc Close</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex gap-4 border-t border-line px-4 py-2 font-mono text-[10px] text-ink-mute">
+              <span>↑↓ move</span>
+              <span>↵ open</span>
+              <span>esc close</span>
             </div>
           </div>
         </div>

@@ -4,3 +4,6 @@ node_modules/
 dist/
 build/
 out/
+
+# incremental build info
+tsconfig.tsbuildinfo
