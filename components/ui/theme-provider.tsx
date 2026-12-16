@@ -27,45 +27,43 @@ export function applyTheme(theme: Theme): 'dark' | 'light' {
   return resolved;
 }
 
+const STORAGE_KEY = 'agentfolio-theme';
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  // defaults match the boot script, so SSR renders the same as the first client paint
   const [theme, setThemeState] = useState<Theme>('dark');
   const [resolved, setResolved] = useState<'dark' | 'light'>('dark');
-  const [mounted, setMounted] = useState(false);
 
-  // read whatever the boot script already decided
+  // sync with whatever the boot script already decided (localStorage + OS)
   useEffect(() => {
-    const root = document.documentElement;
-    const saved = (localStorage.getItem('agentfolio-theme') as Theme | null) ?? 'dark';
-    const active = (root.dataset.theme as 'dark' | 'light') ?? (saved === 'light' ? 'light' : 'dark');
-    setThemeState(saved);
-    setResolved(active);
-    setMounted(true);
+    const saved = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? 'dark';
+    const fromBoot = document.documentElement.dataset.theme as 'dark' | 'light' | undefined;
+    setThemeState(saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'dark');
+    setResolved(fromBoot === 'light' ? 'light' : 'dark');
   }, []);
 
+  // persist only user-driven changes, not the initial sync with the boot script
+  const synced = React.useRef(false);
   useEffect(() => {
-    if (!mounted) return;
     const next = applyTheme(theme);
     setResolved(next);
-    localStorage.setItem('agentfolio-theme', theme);
-  }, [theme, mounted]);
+    if (!synced.current) {
+      synced.current = true;
+    } else {
+      localStorage.setItem(STORAGE_KEY, theme);
+    }
+  }, [theme]);
 
   // follow the OS only while the setting is "system"
   useEffect(() => {
-    if (!mounted) return;
+    if (theme !== 'system') return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      if (theme === 'system') {
-        setResolved(applyTheme('system'));
-      }
-    };
+    const onChange = () => setResolved(applyTheme('system'));
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
-  }, [theme, mounted]);
+  }, [theme]);
 
-  if (!mounted) {
-    return <div className="min-h-screen bg-canvas text-ink" />;
-  }
-
+  // always render children: content must exist in SSR, not only after hydration
   return (
     <ThemeContext.Provider value={{ theme, resolved, setTheme: setThemeState }}>
       {children}
