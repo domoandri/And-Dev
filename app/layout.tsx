@@ -33,20 +33,20 @@ export const metadata: Metadata = {
   other: {
     'color-scheme': 'light dark',
   },
-  title: 'Agentfolio — Andri A.W (Domoiki)',
+  title: 'And-Dev — Andri A.W (Domoiki)',
   description:
     'Small, working tools: a Telegram ⇄ AI gateway, an attendance system, a focused workspace. Built and still in daily use.',
   keywords: ['Andri A.W', 'Domoiki', 'portfolio', 'developer', 'AI', 'Next.js', 'React'],
   openGraph: {
-    title: 'Agentfolio — Andri A.W',
+    title: 'And-Dev — Andri A.W',
     description: 'Small, working tools — built and still in daily use.',
     type: 'website',
-    url: 'https://agentfolio.local',
+    url: 'https://and-dev.local',
   },
 };
 
 /** runs before first paint: sets the theme class so there is no flash */
-const themeBoot = `(function(){try{var s=localStorage.getItem('agentfolio-theme')||'dark';var d=s==='system'?matchMedia('(prefers-color-scheme: dark)').matches:s==='dark';var r=document.documentElement;r.classList.add(d?'dark':'light');r.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';}})();`;
+const themeBoot = `(function(){try{var s=localStorage.getItem('and-dev-theme')||'dark';var d=s==='system'?matchMedia('(prefers-color-scheme: dark)').matches:s==='dark';var r=document.documentElement;r.classList.add(d?'dark':'light');r.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

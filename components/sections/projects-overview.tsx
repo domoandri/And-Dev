@@ -35,8 +35,11 @@ export default function ProjectsOverview() {
                 href={`/projects/${project.slug}`}
                 className="glass glass-lift group flex h-full flex-col overflow-hidden rounded-panel transition duration-300 hover:-translate-y-1"
               >
-                <div className="relative border-b border-glass-line px-4 py-3">
-                  <ProjectSignal slug={project.slug} className="mx-auto h-36 w-full max-w-[320px]" />
+                <div className="relative overflow-hidden border-b border-glass-line px-4 py-3">
+                  {/* orbiting dashed ring + sweeping scan line behind the diagram */}
+                  <span className="hc-orbit" aria-hidden="true" />
+                  <span className="hc-scanline" aria-hidden="true" />
+                  <ProjectSignal slug={project.slug} className="relative mx-auto h-36 w-full max-w-[320px]" />
                   <span
                     className={`absolute right-4 top-4 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${statusStyle[project.status]}`}
                   >

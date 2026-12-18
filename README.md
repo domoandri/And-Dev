@@ -1,4 +1,4 @@
-# Agentfolio — Andri A.W (Domoiki)
+# And-Dev — Andri A.W (Domoiki)
 
 Personal developer portfolio. One accent, sharp edges, real project notes —
 built to read like an engineer's workbench, not a template.
@@ -30,7 +30,7 @@ automatically. **Never hard-code a hex value in a component.**
 
 Theme switching (`dark` / `light` / `system`) is set before first paint by an
 inline script in `app/layout.tsx` — no flash of the wrong theme. Persisted in
-`localStorage` under `agentfolio-theme`.
+`localStorage` under `and-dev-theme`.
 
 ## Project structure
 

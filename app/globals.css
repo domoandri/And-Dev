@@ -163,6 +163,17 @@
       opacity: 1 !important;
       transform: none !important;
     }
+    .signal-orbit,
+    .signal-scanline {
+      display: none !important;
+    }
+    /* hardcoded icon loops stay alive even under reduced-motion */
+    .hc-float { animation: hc-float 2.6s ease-in-out infinite !important; }
+    .hc-breathe { animation: hc-breathe 2.2s ease-in-out infinite !important; }
+    .hc-sway { animation: hc-sway 3s ease-in-out infinite !important; }
+    .hc-rise-pulse { animation: hc-rise-pulse 2.4s ease-in-out infinite !important; }
+    .hc-orbit { animation: hc-orbit 12s linear infinite !important; }
+    .hc-scanline { display: block !important; animation: hc-scan 5s linear infinite !important; }
   }
 }
 
@@ -245,6 +256,81 @@
   }
   .signal-travel-late {
     animation-delay: -1.8s;
+  }
+  /* whole-diagram drift: the icon itself floats and sways, continuously.
+     Applied to the root <svg> of ProjectSignal, so every motif (gateway,
+     clock, panes, saved link) moves as one. Infinite alternate keeps it
+     seamless; `from` is the neutral position, so reduced-motion (which
+     collapses every animation to iteration 1) leaves it parked, unmoved. */
+  .signal-drift {
+    animation: signal-drift 3.2s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* ── cockpit motion, adapted from and-dev-cockpit ─────────────────
+     One distinct loop per project glyph (its `repo-glyph` in the
+     reference), rescaled for these wide diagrams instead of centred
+     square icons: the reference's ±6px float, ±7° sway and .94↔1.08
+     pulse become gentler so edges never clip. Each loop returns to its
+     start pose at 0%/100%, so prefers-reduced-motion (iteration 1)
+     parks the glyph at that neutral start instead of mid-swing. */
+  .signal-float {
+    animation: signal-float 3.6s ease-in-out infinite;
+    will-change: transform;
+  }
+  .signal-breathe {
+    animation: signal-breathe 3s ease-in-out infinite;
+    will-change: transform;
+  }
+  .signal-sway {
+    animation: signal-sway 4s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform;
+  }
+  .signal-rise-pulse {
+    animation: signal-rise-pulse 3.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* dashed conic ring slowly orbiting behind the diagram, plus a
+     horizontal scan line sweeping top→bottom (the reference's
+     .project-orbit / .project-scan). Decorative only: centred on the
+     diagram well, pointer-transparent, and hidden entirely under
+     reduced-motion by the global block above. */
+  .signal-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(78%, 300px);
+    aspect-ratio: 1;
+    margin: 0;
+    border-radius: 9999px;
+    background: repeating-conic-gradient(
+      from 0deg,
+      color-mix(in oklab, var(--neon) 34%, transparent) 0deg 2deg,
+      transparent 2deg 14deg
+    );
+    -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    opacity: 0.5;
+    pointer-events: none;
+    animation: signal-orbit 12s linear infinite;
+  }
+  .signal-scanline {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--neon) 62%, transparent),
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    animation: signal-scan 5s linear infinite;
   }
 
   /* ── glass surfaces ───────────────────────────────────────────────
@@ -347,6 +433,15 @@
     transform: scaleX(1);
   }
 }
+/* gentle float + sway for the whole motif — moves forever, never settles */
+@keyframes signal-drift {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(-1.1deg) scale(1.015);
+  }
+}
 /* a packet travelling the gateway's centre route, left to right */
 @keyframes signal-travel {
   0% {
@@ -364,6 +459,95 @@
     opacity: 0;
   }
 }
+
+/* ── cockpit glyph loops (adapted) ──────────────────────────────────
+   Neutral start pose at 0%/100% in every loop, so reduced-motion parks
+   the glyph where it belongs instead of frozen mid-swing. */
+@keyframes signal-float {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+@keyframes signal-breathe {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+@keyframes signal-sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+@keyframes signal-rise-pulse {
+  0%,
+  100% {
+    transform: translateY(2px) scale(0.982);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.018);
+  }
+}
+@keyframes signal-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes signal-scan {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  12%,
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(148px);
+    opacity: 0;
+  }
+}
+
+/* ── hardcoded icon motion (plain CSS, no layers) ───────────────────
+   Deliberately unlayered with !important so no utility layer, reset or
+   reduced-motion media query can silently win against it: the icons
+   must move everywhere, exactly like the reference cockpit site. */
+.hc-float { animation: hc-float 2.6s ease-in-out infinite !important; will-change: transform; }
+.hc-breathe { animation: hc-breathe 2.2s ease-in-out infinite !important; will-change: transform; }
+.hc-sway { animation: hc-sway 3s ease-in-out infinite !important; transform-origin: center; will-change: transform; }
+.hc-rise-pulse { animation: hc-rise-pulse 2.4s ease-in-out infinite !important; will-change: transform; }
+.hc-orbit {
+  position: absolute; left: 50%; top: 50%; width: min(80%, 310px); aspect-ratio: 1;
+  margin: 0; border-radius: 9999px; pointer-events: none; opacity: 0.55;
+  background: repeating-conic-gradient(from 0deg, color-mix(in oklab, var(--neon) 38%, transparent) 0deg 2deg, transparent 2deg 14deg);
+  -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  animation: hc-orbit 12s linear infinite !important;
+}
+.hc-scanline {
+  position: absolute; left: 6%; right: 6%; top: 0; height: 1px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--neon) 65%, transparent), transparent);
+  animation: hc-scan 5s linear infinite !important;
+}
+@keyframes hc-float { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+@keyframes hc-breathe { 0%,100% { transform: scale(0.94); opacity: 0.6; } 50% { transform: scale(1.08); opacity: 0.95; } }
+@keyframes hc-sway { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes hc-rise-pulse { 0%,100% { transform: translateY(3px) scale(0.96); } 50% { transform: translateY(-5px) scale(1.04); } }
+@keyframes hc-orbit { to { transform: rotate(360deg); } }
+@keyframes hc-scan { 0% { transform: translateY(-48px); opacity: 0; } 12%,85% { opacity: 0.65; } 100% { transform: translateY(220px); opacity: 0; } }
 
 /* a request travelling through the gateway diagram in the hero */
 @keyframes travel {

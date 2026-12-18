@@ -17,5 +17,5 @@ export const profile = {
   ],
   github: 'https://github.com/domoiki',
   githubProfileName: 'domoiki',
-  email: 'hello@agentfolio.dev',
+  email: 'hello@and-dev.dev',
 };

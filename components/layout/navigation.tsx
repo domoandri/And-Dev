@@ -24,7 +24,7 @@ export default function Navigation() {
           href="/"
           className="font-display text-xl tracking-tight text-ink hover:text-accent transition-colors"
         >
-          Agentfolio
+          And-Dev
         </Link>
 
         <nav className="hidden md:flex items-center gap-7 text-sm text-ink-soft">

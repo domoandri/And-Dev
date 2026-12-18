@@ -27,7 +27,7 @@ export function applyTheme(theme: Theme): 'dark' | 'light' {
   return resolved;
 }
 
-const STORAGE_KEY = 'agentfolio-theme';
+const STORAGE_KEY = 'and-dev-theme';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // defaults match the boot script, so SSR renders the same as the first client paint
