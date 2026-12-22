@@ -39,7 +39,7 @@ export default function Hero() {
           <div className="rise rise-4 mt-10 flex flex-wrap items-center gap-3">
             <Link
               href="#work"
-              className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink shadow-soft transition hover:-translate-y-px hover:shadow-lift"
+              className="rounded-control bg-cta px-5 py-2.5 text-sm font-medium text-cta-ink shadow-soft transition hover:-translate-y-px hover:shadow-lift"
             >
               See the work
             </Link>

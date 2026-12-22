@@ -16,12 +16,13 @@ All colour goes through CSS variables defined in `app/globals.css`:
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `--canvas` | `#f7f7f4` | `#0c0c0d` | page background |
-| `--surface` | `#ffffff` | `#141416` | panels, cards |
-| `--raised` | `#ededE8` | `#1c1c1f` | hover fill |
-| `--ink` / `--ink-soft` / `--ink-mute` | — | — | text hierarchy |
-| `--line` / `--line-strong` | — | — | hairline borders |
-| `--accent` | `#8a6106` | `#f2c14e` | links, primary action (safety-yellow signal) |
+| `--canvas` | `#f8fafc` | `#0b0b10` | page background |
+| `--surface` | `#ffffff` | `#121218` | panels, cards |
+| `--raised` | `#f1f5f9` | `#1a1a22` | hover fill |
+| `--ink` / `--ink-soft` / `--ink-mute` | `#0f172a` / `#475569` / `#64748b` | `#f8fafc` / `#94a3b8` / `#7c8aa0` | text hierarchy |
+| `--line` / `--line-strong` | `#e2e8f0` / `#cbd5e1` | `#1e293b` / `#334155` | hairline borders |
+| `--accent` | `#2563eb` | `#3b82f6` | links, branding, focus ring |
+| `--cta` | `#f97316` | `#f97316` | primary CTA button |
 | `--live` / `--build` | — | — | project status only |
 
 Utilities are exposed through `@theme inline`, so `bg-canvas`, `text-ink`,

@@ -27,6 +27,8 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
   --color-live: var(--live);
   --color-build: var(--build);
   --color-neon: var(--neon);
@@ -37,53 +39,57 @@
 
 /* ── light (default) ──────────────────────────────────────────────── */
 :root {
-  --canvas: #f6f3ec;
-  --surface: #fffdf9;
-  --raised: #ede8df;
-  --ink: #1a1710;
-  --ink-soft: #514b3e;
-  --ink-mute: #847d6c;
-  --line: #e3ddcf;
-  --line-strong: #c9c0ab;
-  --accent: #8a6106;
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --raised: #f1f5f9;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-mute: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #2563eb;
   --accent-ink: #ffffff;
-  --live: #1f7a46;
-  --build: #8a5a00;
-  --neon: #0c8a3e;
+  --cta: #f97316;
+  --cta-ink: #0b0b10;
+  --live: #15803d;
+  --build: #b45309;
+  --neon: #2563eb;
   --neon-ink: #ffffff;
-  --glass: rgb(255 253 249 / 0.62);
-  --glass-line: rgb(26 23 16 / 0.12);
-  --aurora-a: rgb(12 138 62 / 0.14);
-  --aurora-b: rgb(138 97 6 / 0.12);
-  --paper-glow: rgb(255 250 238 / 0.85);
-  --grain-opacity: 0.035;
-  --shadow-soft: 0 1px 2px rgb(26 23 16 / 0.05), 0 10px 28px -12px rgb(26 23 16 / 0.13);
-  --shadow-lift: 0 2px 4px rgb(26 23 16 / 0.06), 0 18px 40px -16px rgb(26 23 16 / 0.2);
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-line: rgb(15 23 42 / 0.10);
+  --aurora-a: rgb(37 99 235 / 0.12);
+  --aurora-b: rgb(249 115 22 / 0.10);
+  --paper-glow: rgb(255 255 255 / 0.9);
+  --grain-opacity: 0.03;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 28px -12px rgb(15 23 42 / 0.13);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.06), 0 18px 40px -16px rgb(15 23 42 / 0.2);
   color-scheme: light;
 }
 
 /* ── dark ─────────────────────────────────────────────────────────── */
 .dark,
 [data-theme="dark"] {
-  --canvas: #100f0e;
-  --surface: #1a1917;
-  --raised: #24221f;
-  --ink: #f3efe6;
-  --ink-soft: #b8b1a2;
-  --ink-mute: #7d7668;
-  --line: #2c2925;
-  --line-strong: #45403a;
-  --accent: #f2b63d;
-  --accent-ink: #1a1405;
-  --live: #6fd598;
-  --build: #f2a93b;
-  --neon: #3dff7a;
-  --neon-ink: #04150a;
-  --glass: rgb(32 31 28 / 0.55);
-  --glass-line: rgb(255 255 255 / 0.12);
-  --aurora-a: rgb(61 255 122 / 0.16);
-  --aurora-b: rgb(242 182 61 / 0.13);
-  --paper-glow: rgb(242 182 61 / 0.06);
+  --canvas: #0b0b10;
+  --surface: #121218;
+  --raised: #1a1a22;
+  --ink: #f8fafc;
+  --ink-soft: #94a3b8;
+  --ink-mute: #7c8aa0;
+  --line: #1e293b;
+  --line-strong: #334155;
+  --accent: #3b82f6;
+  --accent-ink: #0b0b10;
+  --cta: #f97316;
+  --cta-ink: #0b0b10;
+  --live: #4ade80;
+  --build: #fbbf24;
+  --neon: #60a5fa;
+  --neon-ink: #0b0b10;
+  --glass: rgb(18 18 24 / 0.55);
+  --glass-line: rgb(148 163 184 / 0.16);
+  --aurora-a: rgb(59 130 246 / 0.18);
+  --aurora-b: rgb(249 115 22 / 0.12);
+  --paper-glow: rgb(37 99 235 / 0.08);
   --grain-opacity: 0.05;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -12px rgb(0 0 0 / 0.5);
   --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.4), 0 22px 48px -16px rgb(0 0 0 / 0.6);
