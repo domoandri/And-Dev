@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/ui/theme-provider';
 import Navigation from '@/components/layout/navigation';
 import Footer from '@/components/layout/footer';
 import CommandPalette from '@/components/ui/command-palette';
+import HoverSound from '@/components/ui/hover-sound';
 import { SITE_URL } from '@/data/site';
 
 const inter = Inter({
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           <CommandPalette />
+          <HoverSound />
         </ThemeProvider>
       </body>
     </html>

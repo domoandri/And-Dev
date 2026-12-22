@@ -55,14 +55,14 @@
   --build: #b45309;
   --neon: #2563eb;
   --neon-ink: #ffffff;
-  --glass: rgb(255 255 255 / 0.62);
-  --glass-line: rgb(15 23 42 / 0.10);
+  --glass: rgb(255 255 255 / 0.78);
+  --glass-line: rgb(15 23 42 / 0.12);
   --aurora-a: rgb(37 99 235 / 0.12);
   --aurora-b: rgb(249 115 22 / 0.10);
   --paper-glow: rgb(255 255 255 / 0.9);
   --grain-opacity: 0.03;
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 28px -12px rgb(15 23 42 / 0.13);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.06), 0 18px 40px -16px rgb(15 23 42 / 0.2);
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.06), 0 12px 30px -12px rgb(15 23 42 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.07), 0 20px 44px -16px rgb(15 23 42 / 0.24);
   color-scheme: light;
 }
 
@@ -178,8 +178,7 @@
     .hc-breathe { animation: hc-breathe 2.2s ease-in-out infinite !important; }
     .hc-sway { animation: hc-sway 3s ease-in-out infinite !important; }
     .hc-rise-pulse { animation: hc-rise-pulse 2.4s ease-in-out infinite !important; }
-    .hc-orbit { animation: hc-orbit 12s linear infinite !important; }
-    .hc-scanline { display: block !important; animation: hc-scan 5s linear infinite !important; }
+    .hc-orbit, .hc-scanline { display: none !important; }
   }
 }
 
@@ -381,6 +380,14 @@
   .neon-text-glow {
     text-shadow: 0 0 18px color-mix(in oklab, var(--neon) 60%, transparent);
   }
+
+  /* payoff words: primary blue → CTA orange gradient */
+  .text-accent-gradient {
+    background: linear-gradient(92deg, var(--accent), var(--cta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 @keyframes rise {
@@ -537,15 +544,24 @@
 .hc-rise-pulse { animation: hc-rise-pulse 2.4s ease-in-out infinite !important; will-change: transform; }
 .hc-orbit {
   position: absolute; left: 50%; top: 50%; width: min(80%, 310px); aspect-ratio: 1;
-  margin: 0; border-radius: 9999px; pointer-events: none; opacity: 0.55;
+  margin: 0; border-radius: 9999px; pointer-events: none; opacity: 0;
   background: repeating-conic-gradient(from 0deg, color-mix(in oklab, var(--neon) 38%, transparent) 0deg 2deg, transparent 2deg 14deg);
   -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
   mask-image: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-  animation: hc-orbit 12s linear infinite !important;
+  transition: opacity 0.3s ease;
 }
 .hc-scanline {
   position: absolute; left: 6%; right: 6%; top: 0; height: 1px; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--neon) 65%, transparent), transparent);
+}
+/* only animate the card's orbit/scan while it is hovered or keyboard-focused */
+.group:hover .hc-orbit,
+.group:focus-visible .hc-orbit {
+  opacity: 0.55;
+  animation: hc-orbit 12s linear infinite !important;
+}
+.group:hover .hc-scanline,
+.group:focus-visible .hc-scanline {
   animation: hc-scan 5s linear infinite !important;
 }
 @keyframes hc-float { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }

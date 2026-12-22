@@ -9,7 +9,7 @@ const routes = [
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-5xl gap-14 px-6 pb-24 pt-16 md:grid-cols-12 md:items-end md:gap-10 md:pb-36 md:pt-24">
+      <div className="mx-auto grid max-w-5xl gap-14 px-6 pb-19 pt-13 md:grid-cols-12 md:items-end md:gap-10 md:pb-29 md:pt-19">
         {/* left: the claim */}
         <div className="md:col-span-7">
           <p className="rise rise-1 mb-7 flex items-center gap-3">
@@ -27,7 +27,7 @@ export default function Hero() {
 
           <p className="rise rise-3 mt-7 max-w-[30ch] font-display text-2xl leading-snug text-ink md:text-[1.7rem]">
             I vibe-code things that{' '}
-            <span className="neon-text-glow display-italic text-neon">actually run.</span>
+            <span className="text-accent-gradient display-italic">actually run.</span>
           </p>
 
           <p className="rise rise-3 mt-5 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft">
@@ -39,7 +39,7 @@ export default function Hero() {
           <div className="rise rise-4 mt-10 flex flex-wrap items-center gap-3">
             <Link
               href="#work"
-              className="rounded-control bg-cta px-5 py-2.5 text-sm font-medium text-cta-ink shadow-soft transition hover:-translate-y-px hover:shadow-lift"
+              className="rounded-control bg-cta px-5 py-2.5 text-sm font-medium text-cta-ink shadow-soft transition hover:-translate-y-px hover:shadow-lift active:translate-y-0 active:scale-[0.98]"
             >
               See the work
             </Link>
@@ -47,7 +47,7 @@ export default function Hero() {
               href="https://github.com/domoiki"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-control border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink shadow-soft transition hover:-translate-y-px hover:border-accent hover:text-accent"
+              className="rounded-control border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink shadow-soft transition hover:-translate-y-px hover:border-accent hover:text-accent active:translate-y-0 active:scale-[0.98]"
             >
               GitHub
             </a>

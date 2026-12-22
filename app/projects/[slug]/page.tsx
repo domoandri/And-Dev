@@ -2,15 +2,10 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { projects } from '@/data/projects';
 import ProjectSignal from '@/components/ui/project-signal';
+import StatusPill from '@/components/ui/status-pill';
 
 /** only the slugs below exist — anything else is a hard 404, not a soft one */
 export const dynamicParams = false;
-
-const statusPill: Record<string, string> = {
-  Live: 'glass-soft text-neon',
-  Building: 'bg-build/15 text-build',
-  Paused: 'bg-raised text-ink-mute',
-};
 
 export default async function ProjectDetailPage({
   params,
@@ -24,7 +19,7 @@ export default async function ProjectDetailPage({
   const others = projects.filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-14 md:py-20">
+    <div className="mx-auto max-w-3xl px-6 py-11 md:py-16">
       <Link
         href="/#work"
         className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute transition-colors hover:text-ink"
@@ -36,11 +31,9 @@ export default async function ProjectDetailPage({
         <div className="glass glass-lift overflow-hidden rounded-panel shadow-lift">
           <div className="relative border-b border-glass-line px-6 py-6">
             <ProjectSignal slug={project.slug} className="mx-auto h-44 w-full max-w-[440px]" />
-            <span
-              className={`absolute right-5 top-5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${statusPill[project.status]}`}
-            >
-              {project.status}
-            </span>
+            <div className="absolute right-5 top-5">
+              <StatusPill status={project.status} />
+            </div>
           </div>
 
           <div className="px-6 py-6 md:px-8 md:py-7">
@@ -61,7 +54,7 @@ export default async function ProjectDetailPage({
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-ink shadow-soft transition hover:-translate-y-px hover:shadow-lift"
+                    className="rounded-control bg-cta px-4 py-2 text-sm font-medium text-cta-ink shadow-soft transition hover:-translate-y-px hover:shadow-lift active:translate-y-0 active:scale-[0.98]"
                   >
                     Open live site
                   </a>
@@ -71,7 +64,7 @@ export default async function ProjectDetailPage({
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass-soft rounded-control px-4 py-2 text-sm font-medium text-ink transition hover:-translate-y-px hover:text-accent"
+                    className="glass-soft rounded-control px-4 py-2 text-sm font-medium text-ink transition hover:-translate-y-px hover:text-accent active:translate-y-0 active:scale-[0.98]"
                   >
                     Source
                   </a>

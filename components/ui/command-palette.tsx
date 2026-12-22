@@ -84,7 +84,7 @@ export default function CommandPalette() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="glass fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full px-3.5 py-2.5 font-mono text-[11px] text-ink-soft transition hover:-translate-y-px hover:text-ink"
+        className="glass fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full px-3.5 py-2.5 font-mono text-[11px] text-ink-soft transition hover:-translate-y-px hover:text-ink active:translate-y-0 active:scale-[0.97]"
         aria-label="Open command palette (Ctrl+K)"
       >
         <Command size={13} />

@@ -4,13 +4,13 @@ import { profile } from '@/data/profile';
 export default function About() {
   return (
     <section id="about" className="border-t border-line/70">
-      <div className="mx-auto max-w-5xl px-6 py-12 md:py-16">
+      <div className="mx-auto max-w-5xl px-6 py-10 md:py-13">
         <Reveal>
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-3">
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-mute">
-                About
-              </h2>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                01 — About
+              </span>
               <p className="mt-4 hidden max-w-[18ch] font-display text-sm italic leading-snug text-ink-mute md:block">
                 the short version, honestly
               </p>
